@@ -22,7 +22,7 @@ Changes outside the tour are limited to its route, footer link, home-page tour t
 | `src/components/factory-tour/pano-runtime.ts` | Panorama loading, look/zoom controls, markers, transitions, and cleanup. |
 | `src/components/factory-tour/FactoryViewer.tsx` | Entry, loading and error states, toolbar, and floor-plan map. |
 | `src/pages/FactoryTourPage.tsx` | Guide list and surrounding page. |
-| `src/components/factory-tour/factory-tour.css` | Tour-scoped styling and responsive rules. |
+| `src/components/factory-tour/factory-tour.css` | Tour-scoped styling and responsive rules, on the site tokens in `src/styles/tokens.css`. Imported from `src/index.css`. |
 | `scripts/render-tour-panoramas.py` | Blender render of every stop. |
 | `scripts/build-tour-panoramas.sh` | PNG renders to the shipped WebP files. |
 

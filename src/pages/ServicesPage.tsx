@@ -1,76 +1,71 @@
 import type { JSX } from 'react'
-import { Link } from 'react-router-dom'
-import { PageHero } from '../components/sections/PageHero'
-import { CTASection } from '../components/sections/CTASection'
-import { DigitalSolutionsBanner } from '../components/sections/DigitalSolutionsBanner'
-import { ProcessFlow } from '../components/ui/ProcessFlow'
-import { SectionHeading } from '../components/ui/SectionHeading'
-import { ServiceCard } from '../components/ui/ServiceCard'
+import { quoteLink } from '../data/business'
+import { platforms } from '../data/digitalSolutions'
 import { processSteps, services } from '../data/services'
+import { Glyph } from '../components/ui/Glyph'
+import { ButtonLink, Go, SiteLink } from '../components/ui/links'
+import { PageHead } from '../components/ui/PageHead'
+import { Photo } from '../components/ui/Photo'
 
-export function ServicesPage(): JSX.Element {
+export default function ServicesPage(): JSX.Element {
   return (
     <>
-      <PageHero
-        eyebrow="Main Services"
-        title="Fabrication and design services under one workflow"
-        description="Select a specialized service or combine multiple capabilities into a single production track with unified quality control."
-        actions={
-          <>
-            <Link to="/contact" className="primary-button">
-              Request a Quote
-            </Link>
-            <a href="#service-list" className="secondary-button">
-              Browse Services
-            </a>
-          </>
-        }
+      <PageHead
+        lines={['Cut, print,', 'engrave, build']}
+        intro="Five fabrication services and a software team, all in one building. Choose the one your job needs, or let us combine them into a single quote."
+        aside={<ButtonLink to="/contact">Request a Quote</ButtonLink>}
       />
-
-      <section id="service-list" className="section-shell">
-        <SectionHeading
-          eyebrow="Service Catalog"
-          title="Choose the capability that matches your project"
-          description="Each service includes dedicated details on use cases, material constraints, and production guidance."
-        />
-        {[
-          { category: "fabrication", title: "Fabrication & Design Services", description: "CNC routing, 3D printing, laser engraving, and 3D modeling for physical parts and finished pieces." },
-        ].map((group) => (
-          <div key={group.category} className="mb-8">
-            <h2 className="mb-2 text-2xl font-semibold text-white">{group.title}</h2>
-            <p className="mb-4 text-sm text-slate-300">{group.description}</p>
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {services.filter((service) => service.category === group.category).map((service) => (
-                <ServiceCard key={service.id} service={service} />
-              ))}
+      <section className="t-dark svc-list" aria-label="Services">
+        {services.map((service, index) => (
+          <article key={service.slug} className={`svc-row wrap ${index % 2 ? 'is-flipped' : ''}`}>
+            <SiteLink to={`/services/${service.slug}`} className="svc-photo" data-cursor="Open" aria-label={service.title}>
+              <div data-reveal={index % 2 ? 'cut' : 'cut-up'}>
+                <Photo src={service.hero.src} alt={service.hero.alt} focus={service.hero.focus} ratio={4 / 3} sizes="(min-width: 900px) 55vw, 100vw" className="zooms" />
+              </div>
+            </SiteLink>
+            <div className="svc-copy">
+              <span className="mono num mute">{String(index + 1).padStart(2, '0')}</span>
+              <h2 className="d-2">{service.title}</h2>
+              <p className="lead">{service.shortDescription}</p>
+              <p className="mono mute">{service.materials.join(' / ')}</p>
+              <div className="svc-foot">
+                <Go to={`/services/${service.slug}`}>{service.title}</Go>
+                <Glyph slug={service.slug} />
+              </div>
             </div>
-          </div>
+          </article>
         ))}
-        <DigitalSolutionsBanner />
-        <div className="surface-card">
-          <h2 className="text-2xl font-semibold text-white">Custom Products</h2>
-          <p className="mt-2 text-sm text-slate-300">Order personalised clocks, plaques, gifts, and more.</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link to="/products" className="secondary-button">Browse Products</Link>
+        <article className="svc-row wrap is-flipped">
+          <SiteLink to="/digital-solutions" className="svc-photo" data-cursor="Open" aria-label="Digital Solutions">
+            <div data-reveal="cut"><Photo src={platforms[0].image.src} alt={platforms[0].image.alt} ratio={4 / 3} focus="0% 0%" sizes="(min-width: 900px) 55vw, 100vw" className="zooms" /></div>
+          </SiteLink>
+          <div className="svc-copy">
+            <span className="mono num mute">06</span>
+            <h2 className="d-2">Digital Solutions</h2>
+            <p className="lead">Custom software, business automation, school management systems, and websites.</p>
+            <div className="svc-foot"><Go to="/digital-solutions">Digital Solutions</Go></div>
+          </div>
+        </article>
+      </section>
+
+      <section className="sec t-paper" aria-labelledby="flow-title">
+        <div className="wrap">
+          <h2 id="flow-title" className="d-2" data-reveal="lines"><span className="ln"><span>How a job</span></span> <span className="ln"><span>moves through</span></span></h2>
+          <ol className="flow">
+            {processSteps.map((step, index) => (
+              <li key={step.title}>
+                <span className="mono num">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="d-3">{step.title}</h3>
+                <p className="mute">{step.description}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="flow-foot">
+            <p className="lead">Looking for something ready-made? Clocks, badges, keyrings, signs, and furniture are in the product catalogue.</p>
+            <div className="btn-row"><ButtonLink to="/products" variant="line">Browse Products</ButtonLink><ButtonLink to={quoteLink()}>Request a Quote</ButtonLink></div>
           </div>
         </div>
       </section>
-
-      <section className="section-shell">
-        <SectionHeading
-          eyebrow="Execution Model"
-          title="How projects move through GENR8-3D"
-          description="A clear four-step process keeps communication clean and output predictable."
-        />
-        <ProcessFlow steps={processSteps} />
-      </section>
-
-      <CTASection
-        title="Need a blended service package?"
-        description="Many projects combine modeling, fabrication, and finishing. We can scope them as one integrated quote."
-        primaryLabel="Request a Quote"
-        primaryTo="/contact"
-      />
     </>
   )
 }

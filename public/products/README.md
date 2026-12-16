@@ -23,16 +23,19 @@ product entry at it in [`src/data/products.ts`](../../src/data/products.ts).
    The path always starts with `/products/` - files in `public/` are served
    from the site root, so no import is needed.
 
-Any product without an `image` renders a "photo coming soon" placeholder tile,
-so the gallery stays presentable while photos are outstanding.
+Any product without an `image` renders a text tile ("Made to order. Photo to
+follow."), so the catalogue stays presentable while photos are outstanding.
 
 For products without a title in the catalog, add the WebP path and a short alt
 text to `untitledProductImages` in
-[`src/pages/ImageGalleryPage.tsx`](../../src/pages/ImageGalleryPage.tsx).
+[`src/data/gallery.ts`](../../src/data/gallery.ts).
 
-For responsive product photos, add `imageSrcSet` with the actual file widths
-alongside `image` in the product entry. Use `-480.webp` and `-800.webp` copies
-when the source is large enough. The Furniture category retains the
+After adding or replacing any photo in `public/`, run `npm run images`. It
+writes AVIF copies at 480, 800, 1200, and 1600 px wide into `public/avif/` and
+records each photo's size in `src/data/image-manifest.json`, which the site
+uses to reserve the photo's frame before it loads and to serve the right width.
+A photo missing from the manifest still works, as plain WebP. Extra photos of
+one product go in its `moreImages` list. The Furniture category retains the
 `school-furniture` ID so existing category links keep working; bed photos live
 in `public/products/furniture/`. Signs have their own category. Prepare wide
 signs on a square studio background before exporting so the gallery fills each

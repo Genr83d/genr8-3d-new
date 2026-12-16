@@ -1,102 +1,85 @@
-import type { JSX } from "react";
-import { PageHero } from "../components/sections/PageHero";
-import { CTASection } from "../components/sections/CTASection";
-import { ProcessFlow } from "../components/ui/ProcessFlow";
-import { SectionHeading } from "../components/ui/SectionHeading";
-import {
-  DIGITAL_SOLUTIONS_URL,
-  digitalOfferings,
-  digitalProcessSteps,
-  schoolPlatformFeatures,
-} from "../data/digitalSolutions";
+import type { JSX } from 'react'
+import { DIGITAL_SOLUTIONS_URL, digitalOfferings, digitalProcessSteps, platforms, websites } from '../data/digitalSolutions'
+import { quoteLink } from '../data/business'
+import { ButtonLink, Go, SiteLink } from '../components/ui/links'
+import { PageHead } from '../components/ui/PageHead'
+import { Photo } from '../components/ui/Photo'
 
-export function DigitalSolutionsPage(): JSX.Element {
+export default function DigitalSolutionsPage(): JSX.Element {
   return (
     <>
-      <PageHero
-        eyebrow="GENR8-3D Digital Solutions"
-        title="We build the systems that power businesses"
-        description="For schools, businesses, and organizations that have outgrown spreadsheets and off-the-shelf tools. Custom software, automation, and management systems designed around how you actually work."
-        actions={
-          <>
-            <a
-              href={DIGITAL_SOLUTIONS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="primary-button-lg"
-            >
-              Visit GENR8-3D Digital Solutions ↗
-            </a>
-            <a href="#what-we-build" className="secondary-button">
-              See what we build
-            </a>
-          </>
-        }
+      <PageHead
+        tone="t-blue"
+        lines={['We build', 'the systems', 'that power', 'businesses']}
+        intro="For schools, businesses, and organisations that have outgrown spreadsheets and off-the-shelf tools: custom software, automation, and management systems designed around how you actually work."
+        aside={<div className="btn-row"><ButtonLink to={DIGITAL_SOLUTIONS_URL}>Visit Digital Solutions</ButtonLink><ButtonLink to="#platforms" variant="line">See our platforms</ButtonLink></div>}
       />
 
-      <section id="what-we-build" className="section-shell">
-        <SectionHeading
-          eyebrow="What We Build"
-          title="Software shaped around your organization"
-          description="From a single workflow to a full management platform, every system is built for the people who use it every day."
-        />
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {digitalOfferings.map((offering) => (
-            <article key={offering.title} className="surface-card">
-              <h3 className="text-lg font-semibold text-white">{offering.title}</h3>
-              <p className="mt-2 text-sm text-slate-300">{offering.description}</p>
+      <section id="platforms" className="t-white sec" aria-label="Our platforms">
+        <div className="wrap">
+          <p className="lead mute mb-14">Two products we build and run ourselves. Both have live demos with fictional data, and nothing is saved after you sign out.</p>
+          {platforms.map((platform, index) => (
+            <article key={platform.name} className={`plat ${index % 2 ? 'is-flipped' : ''}`}>
+              <figure className="plat-shot" data-reveal="cut"><Photo src={platform.image.src} alt={platform.image.alt} sizes="(min-width: 900px) 60vw, 100vw" /></figure>
+              <div className="plat-copy">
+                <h2 className="d-2">{platform.name}</h2>
+                <p className="lead">{platform.text}</p>
+                <dl className="facts">{platform.features.map((feature) => <div key={feature.title}><dt>{feature.title}</dt><dd>{feature.text}</dd></div>)}</dl>
+                <div className="btn-row">{platform.links.map((link, linkIndex) => <ButtonLink key={link.href} to={link.href} variant={linkIndex ? 'line' : 'solid'}>{link.label}</ButtonLink>)}</div>
+              </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section-shell">
-        <div className="surface-card grid gap-6 lg:grid-cols-2 lg:items-center">
-          <div>
-            <p className="chip">Featured Product</p>
-            <h2 className="mt-4 text-2xl font-semibold text-white sm:text-3xl">
-              School Management Platform
-            </h2>
-            <p className="mt-3 text-sm text-slate-300 sm:text-[1rem]">
-              A complete platform for running a school, from the classroom to
-              the front office. See the live demo on our Digital Solutions site.
-            </p>
-            <a
-              href={DIGITAL_SOLUTIONS_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="primary-button mt-6"
-            >
-              See the platform ↗
-            </a>
-          </div>
-          <ul className="space-y-2 text-sm text-slate-200">
-            {schoolPlatformFeatures.map((feature) => (
-              <li key={feature} className="rounded-md border border-accentSoft/30 px-3 py-2">
-                {feature}
+      <section className="t-dark sec" aria-labelledby="build-title">
+        <div className="wrap grid-12 ds-build">
+          <h2 id="build-title" className="d-2" data-reveal="lines"><span className="ln"><span>What we</span></span> <span className="ln"><span>build</span></span></h2>
+          <ul className="ds-list">
+            {digitalOfferings.map((offering, index) => (
+              <li key={offering.title}>
+                <span className="mono num mute">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="d-3">{offering.title}</h3>
+                <p className="mute">{offering.description}</p>
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      <section className="section-shell">
-        <SectionHeading
-          eyebrow="How We Work"
-          title="From how you run today to the system you need"
-          description="A clear four-step process with your team involved from start to finish."
-        />
-        <ProcessFlow steps={digitalProcessSteps} />
+      <section className="t-paper sec" aria-labelledby="ds-flow">
+        <div className="wrap">
+          <h2 id="ds-flow" className="d-2">How we work</h2>
+          <ol className="flow">
+            {digitalProcessSteps.map((step, index) => (
+              <li key={step.title}><span className="mono num">{String(index + 1).padStart(2, '0')}</span><h3 className="d-3">{step.title}</h3><p className="mute">{step.description}</p></li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      <CTASection
-        title="Tell us how your organization runs. We'll build around it."
-        description="Explore our full range of digital solutions, see live demos, and get in touch with the team."
-        primaryLabel="Visit Digital Solutions ↗"
-        primaryTo={DIGITAL_SOLUTIONS_URL}
-        secondaryLabel="Talk to Us"
-        secondaryTo="/contact"
-      />
+      <section className="t-dark sec" aria-labelledby="sites-title">
+        <div className="wrap grid-12 ds-build">
+          <h2 id="sites-title" className="d-2">Websites<br />we've built</h2>
+          <ul className="ds-sites">
+            {websites.map((site) => (
+              <li key={site.href}>
+                <SiteLink to={site.href} className="ds-site"><span className="d-3">{site.name}</span><span className="mono mute">{site.kind}</span></SiteLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="t-blue sec" aria-labelledby="ds-talk">
+        <div className="wrap sd-quote">
+          <h2 id="ds-talk" className="d-2">Tell us how you run. We'll build around it.</h2>
+          <div>
+            <p className="lead">See every service and demo on our Digital Solutions site, or start a conversation here.</p>
+            <div className="btn-row mt-8"><ButtonLink to={quoteLink({ service: 'Digital Solutions' })}>Talk to us</ButtonLink><Go to={DIGITAL_SOLUTIONS_URL}>solutions.genr83d.com</Go></div>
+          </div>
+        </div>
+      </section>
     </>
-  );
+  )
 }

@@ -1,18 +1,35 @@
-export type ServiceCategory = 'fabrication' | 'digital' | 'education'
+export type ServiceSlug =
+  | 'cnc-routing'
+  | 'laser-engraving'
+  | '3d-printing'
+  | '3d-modeling'
+  | 'custom-fabrication'
+
+export interface Picture {
+  src: string
+  alt: string
+  /** CSS object-position, for photos whose subject is off-centre. */
+  focus?: string
+}
 
 export interface Service {
   id: string
-  slug: string
+  slug: ServiceSlug
+  /** Value sent with a quote request. */
   name: string
-  tagline: string
+  /** Name shown on the site. */
+  title: string
+  /** Display title broken into lines by hand. */
+  lines: string[]
   shortDescription: string
   fullDescription: string
-  category: ServiceCategory
-  icon: 'cnc' | 'print' | 'laser' | 'model' | 'web'
+  /** How a job runs on this machine, in order. */
+  steps: ProcessStep[]
   useCases: string[]
   materials: string[]
   capabilities: string[]
-  gallery: { src: string; alt: string }[]
+  hero: Picture
+  gallery: Picture[]
 }
 
 export interface ProcessStep {
@@ -29,13 +46,24 @@ export interface CourseCategory {
   outcomes: string[]
 }
 
+export type ProjectKind = 'furniture' | 'signs' | 'badges' | 'printing' | 'gifts' | 'software'
+
 export interface Project {
-  id: string
+  slug: string
   title: string
-  category: 'CNC Routing' | '3D Printing' | 'Laser Engraving' | '3D Modeling' | 'Web Development'
-  tags: string[]
+  kind: ProjectKind
+  /** One line for lists. */
+  summary: string
   description: string
-  image: string
+  process: string
+  material?: string
+  /** Only names that already appear publicly on the piece or the site. */
+  madeFor?: string
+  images: Picture[]
+  services: (ServiceSlug | 'digital-solutions')[]
+  /** Matching product line, when the piece can be ordered. */
+  product?: string
+  links?: { label: string; href: string }[]
 }
 
 export type ProductCategoryId =
@@ -51,8 +79,6 @@ export interface ProductCategory {
   id: ProductCategoryId
   label: string
   description: string
-  /** Public path to the category cover photo, e.g. "/products/clocks/cover.webp". */
-  image?: string
 }
 
 export interface Product {
@@ -62,8 +88,8 @@ export interface Product {
   description: string
   /** Public path to the product photo, e.g. "/products/clocks/mahogany-round.webp". */
   image?: string
-  /** Responsive copies of the same photo, with width descriptors. */
-  imageSrcSet?: string
+  /** Further photos of the same product. */
+  moreImages?: Picture[]
   tags: string[]
   options?: string[]
 }

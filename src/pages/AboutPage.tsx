@@ -1,106 +1,85 @@
-import type { JSX } from "react";
-import { Link } from "react-router-dom";
-import { PageHero } from "../components/sections/PageHero";
-import { SectionHeading } from "../components/ui/SectionHeading";
+import type { JSX } from 'react'
+import { business, links } from '../data/business'
+import { ButtonLink, Go } from '../components/ui/links'
+import { PageHead } from '../components/ui/PageHead'
+import { Photo } from '../components/ui/Photo'
 
 const values = [
-  {
-    title: "Innovation",
-    detail:
-      "We continuously refine tooling, workflows, and digital systems to increase build quality and speed.",
-  },
-  {
-    title: "Quality",
-    detail:
-      "Every project is delivered with practical production standards and transparent checkpoints.",
-  },
-  {
-    title: "Education",
-    detail:
-      "Knowledge sharing is built into our work through mentorship, training, and client enablement.",
-  },
-  {
-    title: "Community",
-    detail:
-      "We support local creators, schools, and startups with access to modern fabrication pathways.",
-  },
-];
+  { title: 'Innovation', detail: 'We keep refining our tooling, workflows, and software to raise the quality of what we build and how quickly we build it.' },
+  { title: 'Quality', detail: 'Every project is delivered to a practical production standard, with clear checkpoints along the way.' },
+  { title: 'Education', detail: 'Knowledge sharing is part of the work: mentorship, training, and showing clients how their piece was made.' },
+  { title: 'Community', detail: 'We support local creators, schools, and startups with access to modern fabrication.' },
+]
 
-export function AboutPage(): JSX.Element {
+const floor = [
+  { title: 'CNC router', detail: 'Large-format, under the mezzanine.' },
+  { title: 'Laser cutters', detail: 'Along the east wall, each with its own extraction.' },
+  { title: 'Lathe', detail: 'Beside the lasers on the production floor.' },
+  { title: '3D printers', detail: 'In a room of their own upstairs.' },
+  { title: 'Meeting room', detail: 'Where we sit down with clients and run training.' },
+]
+
+export default function AboutPage(): JSX.Element {
   return (
     <>
-      <PageHero
-        eyebrow="About GENR8-3D"
-        title="A modern maker studio built for precision and momentum"
-        description="GENR8-3D started as a local fabrication lab and evolved into a full-service production partner that combines physical manufacturing with digital solutions and training."
-        actions={
-          <>
-            <Link to="/contact" className="primary-button">
-              Request a Quote
-            </Link>
-            <Link to="/digital-solutions" className="secondary-button">
-              Digital Solutions
-            </Link>
-            <a
-              href="https://next-gen-academy.genr83d.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="secondary-button"
-            >
-              Training ↗ (external)
-            </a>
-          </>
-        }
+      <PageHead
+        tone="t-paper"
+        lines={['A workshop', 'in Montego Bay']}
+        intro="GENR8-3D started as a local fabrication lab and grew into a production partner that combines manufacturing with software and training."
       />
-
-      <section className="section-shell grid gap-4 lg:grid-cols-2">
-        <article className="surface-card">
-          <SectionHeading title="Our Story" />
-          <p className="small-muted">
-            We built GENR8-3D to close the gap between ideas and manufacturable
-            output. The studio operates at the intersection of engineering
-            discipline and creative prototyping, helping teams deliver
-            confidently from first revision to final run.
-          </p>
-        </article>
-        <article className="surface-card">
-          <SectionHeading title="Capabilities & Equipment" />
-          <p className="small-muted">
-            Our environment includes CNC routing systems, additive manufacturing
-            stations, laser engraving tools, and collaborative design
-            workstations. This integrated setup lets us execute mixed-mode
-            projects without handoff friction.
-          </p>
-        </article>
-      </section>
-
-      <section className="section-shell">
-        <SectionHeading
-          eyebrow="Core Values"
-          title="How we operate"
-          description="Our standards stay consistent across client services and GENR8-3D ACADEMY programs."
-        />
-        <div className="grid gap-4 md:grid-cols-2">
-          {values.map((value) => (
-            <article key={value.title} className="surface-card">
-              <h3 className="text-xl font-semibold text-white">
-                {value.title}
-              </h3>
-              <p className="mt-2 text-sm text-slate-300">{value.detail}</p>
-            </article>
-          ))}
+      <section className="t-paper sec ab-story" aria-label="Our story">
+        <div className="wrap grid-12">
+          <figure className="ab-photo" data-reveal="cut-up">
+            <Photo src="/media/workshop/overlook.webp" alt="3D model of the GENR8-3D workshop seen from the mezzanine walkway, looking down to the roller door" sizes="(min-width: 900px) 58vw, 100vw" />
+            <figcaption className="mono mute">The workshop, from the mezzanine. Rendered from our 3D model of the building.</figcaption>
+          </figure>
+          <div className="ab-text">
+            <p className="statement">We built GENR8-3D to close the gap between an idea and something you can hold.</p>
+            <p className="lead">The studio sits where engineering discipline meets creative prototyping. Design, machining, finishing, and software happen in the same building, so a job does not have to be handed between companies to get finished.</p>
+            <Go to="/our-work">See what we've made</Go>
+          </div>
         </div>
       </section>
 
-      <section className="section-shell rounded-2xl border border-accentSoft/35 bg-accent/20 p-8">
-        <h2 className="text-2xl font-semibold text-white">
-          Local roots. Production mindset. Education pipeline.
-        </h2>
-        <p className="mt-3 max-w-2xl text-sm text-slate-200">
-          From small business prototypes to classroom cohorts, we help ideas
-          become tangible output with clear systems and modern tools.
-        </p>
+      <section className="t-dark sec" aria-labelledby="floor-title">
+        <div className="wrap grid-12 ab-floor">
+          <div>
+            <h2 id="floor-title" className="d-2" data-reveal="lines"><span className="ln"><span>On the</span></span> <span className="ln"><span>floor</span></span></h2>
+            <p className="lead mute mt-6">Two floors, with the machines downstairs and the printers, offices, and meeting room above.</p>
+            <div className="mt-8"><ButtonLink to="/factory-tour">Take the 360° tour</ButtonLink></div>
+          </div>
+          <ul className="ab-list">
+            {floor.map((item, index) => (
+              <li key={item.title}><span className="mono num mute">{String(index + 1).padStart(2, '0')}</span><span className="d-3">{item.title}</span><span className="mute">{item.detail}</span></li>
+            ))}
+          </ul>
+          <div className="ab-views">
+            <Photo src="/media/workshop/cnc-router.webp" alt="3D model of the CNC router under the mezzanine" sizes="(min-width: 900px) 33vw, 100vw" />
+            <Photo src="/media/workshop/lathe-and-lasers.webp" alt="3D model of the lathe and laser cutters, seen from the mezzanine gallery" sizes="(min-width: 900px) 33vw, 100vw" />
+          </div>
+        </div>
+      </section>
+
+      <section className="t-white sec" aria-labelledby="values-title">
+        <div className="wrap grid-12 ab-values">
+          <h2 id="values-title" className="d-2">How we operate</h2>
+          <dl className="ab-values-list">
+            {values.map((value) => <div key={value.title}><dt className="d-3">{value.title}</dt><dd className="mute">{value.detail}</dd></div>)}
+          </dl>
+        </div>
+      </section>
+
+      <section className="t-paper sec" aria-labelledby="visit-title">
+        <div className="wrap grid-12 ab-visit">
+          <h2 id="visit-title" className="d-2">Visit us</h2>
+          <address className="lead">{business.address.map((line) => <span key={line} className="block">{line}</span>)}</address>
+          <p className="lead">{business.hours}<br /><span className="mute">{business.closed}</span></p>
+          <div className="ab-visit-links">
+            <ButtonLink to="/contact?about=A%20visit%20to%20the%20workshop">Arrange a Visit</ButtonLink>
+            <Go to={links.academy}>Training at GENR8-3D Academy</Go>
+          </div>
+        </div>
       </section>
     </>
-  );
+  )
 }

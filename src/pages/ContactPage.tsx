@@ -1,105 +1,31 @@
-import type { JSX } from "react";
-import { PageHero } from "../components/sections/PageHero";
-import { QuoteForm } from "../components/forms/QuoteForm";
-import { CopyableEmail } from "../components/ui/CopyableEmail";
-import FacebookIcon from "../assets/icons/social/facebook.svg";
-import LinkedInIcon from "../assets/icons/social/linkedin.svg";
-import InstagramIcon from "../assets/icons/social/instagram.svg";
-import WhatsAppIcon from "../assets/icons/social/whatsapp.svg";
+import type { JSX } from 'react'
+import { business } from '../data/business'
+import { QuoteForm } from '../components/forms/QuoteForm'
+import { CopyEmail } from '../components/ui/CopyEmail'
+import { Icon, WhatsAppIcon } from '../components/ui/icons'
+import { Lines } from '../components/ui/Lines'
+import { SiteLink } from '../components/ui/links'
 
-export function ContactPage(): JSX.Element {
+export default function ContactPage(): JSX.Element {
   return (
-    <>
-      <PageHero
-        eyebrow="Contact / Quote"
-        title="Start your next build with GENR8-3D"
-        description="Share project scope, files, and timeline. We will respond with recommendations, production approach, and quote details."
-      />
-
-      <section className="section-shell grid gap-4 lg:grid-cols-3">
-        <div className="lg:col-span-2">
-          <QuoteForm />
-        </div>
-
-        <aside className="surface-card">
-          <h2 className="text-xl font-semibold text-white">
-            Business Information
-          </h2>
-          <dl className="mt-4 space-y-4 text-sm text-slate-300">
-            <div>
-              <dt className="font-semibold text-white">Hours</dt>
-              <dd>Mon-Fri: 9:00 AM - 5:00 PM</dd>
-              <dd>Weekends: Closed</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-white">Location</dt>
-              <dd>Pembrooke Commercial Complex</dd>
-              <dd>Lots 19 & 20 Fairfield</dd>
-              <dd>Montego Bay, St. James</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-white">Direct Contact</dt>
-              <dd>
-                <CopyableEmail email="contact@genr83d.com" />
-              </dd>
-              <dd>(876) 801-8972</dd>
-            </div>
-            <div>
-              <dt className="font-semibold text-white">Socials</dt>
-              <dd className="mt-2 flex gap-3">
-                <a
-                  href="https://wa.me/18768018972"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="WhatsApp"
-                >
-                  <img
-                    src={WhatsAppIcon}
-                    alt="WhatsApp"
-                    className="h-5 w-5 brightness-0 invert opacity-50 transition-opacity hover:opacity-100"
-                  />
-                </a>
-                <a
-                  href="https://www.linkedin.com/company/genr8-3d/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn"
-                >
-                  <img
-                    src={LinkedInIcon}
-                    alt="LinkedIn"
-                    className="h-5 w-5 brightness-0 invert opacity-50 transition-opacity hover:opacity-100"
-                  />
-                </a>
-                <a
-                  href="https://www.instagram.com/genr8_3d/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                >
-                  <img
-                    src={InstagramIcon}
-                    alt="Instagram"
-                    className="h-5 w-5 brightness-0 invert opacity-50 transition-opacity hover:opacity-100"
-                  />
-                </a>
-                <a
-                  href="https://www.facebook.com/Genr8-3d-111518620711772"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Facebook"
-                >
-                  <img
-                    src={FacebookIcon}
-                    alt="Facebook"
-                    className="h-5 w-5 brightness-0 invert opacity-50 transition-opacity hover:opacity-100"
-                  />
-                </a>
-              </dd>
-            </div>
+    <section className="t-paper contact" aria-labelledby="contact-title">
+      <div className="wrap page-top contact-grid">
+        <div className="contact-side">
+          <Lines as="h1" id="contact-title" enter lines={['What are', 'we making?']} className="d-1" />
+          <p className="lead mt-8">Share the scope, the files, and the date. We reply with how we'd make it, what it costs, and when it will be ready.</p>
+          <ul className="contact-ways">
+            <li><SiteLink to={business.whatsapp} className="contact-way"><WhatsAppIcon size={24} /><span><strong>WhatsApp</strong><span className="mute">Fastest for photos and quick questions</span></span><Icon name="out" /></SiteLink></li>
+            <li><a href={business.phoneHref} className="contact-way"><Icon name="arrow" size={24} /><span><strong>{business.phone}</strong><span className="mute">{business.hours}</span></span></a></li>
+          </ul>
+          <dl className="facts contact-facts">
+            <div><dt>Email</dt><dd><CopyEmail /></dd></div>
+            <div><dt>Workshop</dt><dd>{business.address.map((line) => <span key={line} className="block">{line}</span>)}</dd></div>
+            <div><dt>Hours</dt><dd>{business.hours}<br />{business.closed}</dd></div>
+            <div><dt>Visit</dt><dd>Call or WhatsApp to arrange a time, or <SiteLink to="/factory-tour" className="text-link">tour it in 360° first</SiteLink>.</dd></div>
           </dl>
-        </aside>
-      </section>
-    </>
-  );
+        </div>
+        <div className="contact-form t-white"><QuoteForm /></div>
+      </div>
+    </section>
+  )
 }
