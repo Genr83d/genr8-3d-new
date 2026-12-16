@@ -3,8 +3,9 @@ import type { Product, ProductCategory, ProductCategoryId } from "../types/conte
 /**
  * Product photos live in `public/products/<category>/` and are referenced by
  * their public path (for example "/products/clocks/mahogany-round.webp").
- * Leave `image` unset until the photo is added and the gallery shows a
- * "photo coming soon" placeholder tile in its place.
+ * Run `npm run images` after adding a photo to make its responsive copies.
+ * Leave `image` unset until there is a photo: the catalogue lists the product
+ * as a text entry instead of showing an empty tile.
  */
 export const productCategories: ProductCategory[] = [
   {
@@ -131,8 +132,7 @@ export const products: Product[] = [
     category: "signs",
     description:
       "Custom name, number, and business signs with raised or engraved lettering, made to suit your wording and branding.",
-    image: "/products/signs/fiwi-shipping-sign.webp?v=square-studio-2",
-    imageSrcSet: "/products/signs/fiwi-shipping-sign-480.webp?v=square-studio-2 480w, /products/signs/fiwi-shipping-sign-800.webp?v=square-studio-2 800w, /products/signs/fiwi-shipping-sign.webp?v=square-studio-2 1206w",
+    image: "/products/signs/fiwi-shipping-sign.webp",
     tags: ["Signage", "Raised Lettering", "Custom Size"],
     options: ["Your wording and branding", "Raised or engraved lettering", "Custom dimensions"],
   },
@@ -143,7 +143,6 @@ export const products: Product[] = [
     description:
       "Framed achievement-board header with raised lettering, made with your school's name and display title.",
     image: "/products/signs/achievement-board-sign.webp",
-    imageSrcSet: "/products/signs/achievement-board-sign-480.webp 480w, /products/signs/achievement-board-sign-800.webp 800w, /products/signs/achievement-board-sign.webp 1030w",
     tags: ["Schools", "Raised Lettering", "Custom Wording"],
   },
   {
@@ -152,8 +151,7 @@ export const products: Product[] = [
     category: "signs",
     description:
       "Layered wooden business sign with raised lettering and a central logo, shown here for the Hungry Herbie canteen.",
-    image: "/products/signs/hungry-herbie-canteen-sign.webp?v=original-workshop-3",
-    imageSrcSet: "/products/signs/hungry-herbie-canteen-sign-480.webp?v=original-workshop-3 480w, /products/signs/hungry-herbie-canteen-sign-800.webp?v=original-workshop-3 800w, /products/signs/hungry-herbie-canteen-sign.webp?v=original-workshop-3 960w",
+    image: "/products/signs/hungry-herbie-canteen-sign.webp",
     tags: ["Business Branding", "Layered Wood", "Raised Lettering"],
   },
   {
@@ -163,6 +161,9 @@ export const products: Product[] = [
     description:
       "Name-bar badges carrying each leadership title, finished with a hanging school crest charm - supplied as a full prefect body set.",
     image: "/products/pins/prefect-leadership-badge.webp",
+    moreImages: [
+      { src: "/products/pins/prefect-badges.webp", alt: "Rows of finished prefect badges" },
+    ],
     tags: ["Prefect Body", "Role Titles", "Charm Drop"],
     options: [
       "A different title per badge in one run",
@@ -327,7 +328,7 @@ export const products: Product[] = [
     category: "3d-prints",
     description:
       "Interior panels, speaker pods, and trim pieces modelled to the vehicle's own contours and printed to land on the factory mounting points.",
-    image: "/products/3d-prints/automotive-trim.webp?v=background-clean-1",
+    image: "/products/3d-prints/automotive-trim.webp",
     tags: ["Automotive", "Speaker Pods", "Made to Fit"],
     options: ["Modelled from the original panel", "Colour printed or paint-ready"],
   },
@@ -338,6 +339,9 @@ export const products: Product[] = [
     description:
       "Scale RC bodies, roll cages, bumpers, and interiors printed as a complete build, sized to your chassis and ready for paint.",
     image: "/products/3d-prints/rc-body-chassis.webp",
+    moreImages: [
+      { src: "/services/3d-printing/3d-printed-rc-truck.webp", alt: "Printed RC truck body mounted on an off-road chassis" },
+    ],
     tags: ["RC Scale", "Body & Cage", "Paint Ready"],
     options: ["Standard scales or your chassis dimensions", "Assembled or as a parts kit"],
   },
@@ -362,7 +366,9 @@ export const products: Product[] = [
     description:
       "Four-post wooden bed frame with engraved headboard, footboard, and side panels, shown in Jamaican cedar with tree motifs and decorative lettering.",
     image: "/products/furniture/cedar-bed-front.webp",
-    imageSrcSet: "/products/furniture/cedar-bed-front-480.webp 480w, /products/furniture/cedar-bed-front-800.webp 800w, /products/furniture/cedar-bed-front.webp 1206w",
+    moreImages: [
+      { src: "/products/furniture/cedar-bed-angle.webp", alt: "Angled view of the carved cedar bed frame" },
+    ],
     tags: ["Jamaican Cedar", "Carved Detail", "Bed Frame"],
   },
   {
@@ -371,8 +377,7 @@ export const products: Product[] = [
     category: "school-furniture",
     description:
       "Narrow bench with a wood-grain seat, dark frame, and engraved end panels for custom branding or personal designs.",
-    image: "/products/furniture/engraved-bench.webp?v=original-workshop-3",
-    imageSrcSet: "/products/furniture/engraved-bench-480.webp?v=original-workshop-3 480w, /products/furniture/engraved-bench-800.webp?v=original-workshop-3 800w, /products/furniture/engraved-bench.webp?v=original-workshop-3 960w",
+    image: "/products/furniture/engraved-bench.webp",
     tags: ["Bench Seating", "Engraved Panels", "Custom Branding"],
   },
   {
@@ -381,8 +386,10 @@ export const products: Product[] = [
     category: "school-furniture",
     description:
       "Storage cabinets pairing light panelled doors with a dark frame and shelving, made to suit your space.",
-    image: "/products/furniture/panelled-cabinet-unit.webp?v=original-workshop-3",
-    imageSrcSet: "/products/furniture/panelled-cabinet-unit-480.webp?v=original-workshop-3 480w, /products/furniture/panelled-cabinet-unit-800.webp?v=original-workshop-3 800w, /products/furniture/panelled-cabinet-unit.webp?v=original-workshop-3 840w",
+    image: "/products/furniture/panelled-cabinet-unit.webp",
+    moreImages: [
+      { src: "/products/furniture/panelled-cabinet-detail.webp", alt: "Close-up of a panelled cabinet door and open shelves" },
+    ],
     tags: ["Cabinet Storage", "Panelled Doors", "Custom Furniture"],
   },
   {
@@ -411,4 +418,8 @@ export function getCategory(id: ProductCategoryId): ProductCategory | undefined 
 
 export function getCategoryLabel(id: ProductCategoryId): string {
   return getCategory(id)?.label ?? id;
+}
+
+export function getProduct(id: string | undefined): Product | undefined {
+  return products.find((product) => product.id === id);
 }

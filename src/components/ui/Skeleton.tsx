@@ -1,47 +1,46 @@
 import type { JSX } from 'react'
+import { opensLight } from '../../lib/tone'
 
-export function Skeleton({ className = '' }: { className?: string }): JSX.Element {
-  return <div aria-hidden="true" className={`rounded-lg bg-slate-700/40 motion-safe:animate-pulse ${className}`} />
+function Bar({ className }: { className: string }): JSX.Element {
+  return <div className={`sk ${className}`} />
 }
 
-export function ContentSkeleton({ label = 'Loading content', rows = 3 }: { label?: string; rows?: number }): JSX.Element {
+function Heading(): JSX.Element {
   return (
-    <div role="status" className="space-y-3 py-3">
-      <span className="sr-only">{label}</span>
-      {Array.from({ length: rows }, (_, index) => (
-        <Skeleton key={index} className={`h-4 ${index === rows - 1 ? 'w-2/3' : 'w-full'}`} />
-      ))}
+    <div className="grid gap-3">
+      <Bar className="h-[clamp(3rem,8vw,8rem)] w-[min(80%,40rem)]" />
+      <Bar className="h-[clamp(3rem,8vw,8rem)] w-[min(55%,28rem)]" />
     </div>
   )
 }
 
-export function PageSkeleton({ pathname = '/' }: { pathname?: string }): JSX.Element {
-  const isForm = pathname === '/contact'
-  const isDetail = pathname.startsWith('/services/') || pathname === '/about'
-
+/** Mirrors the layout of the page being opened, so nothing moves when it arrives. */
+export function PageSkeleton({ pathname }: { pathname: string }): JSX.Element {
+  const tone = opensLight(pathname) ? 't-paper' : 't-dark'
+  const section = pathname.split('/')[1]
+  const isDetail = pathname.split('/').length > 2
   return (
-    <div role="status" className="space-y-12">
+    <div className={`sk-page ${tone}`} role="status" aria-busy="true">
       <span className="sr-only">Loading page</span>
-      <div className="rounded-3xl border border-accentSoft/35 p-8 sm:p-10 lg:p-14">
-        <Skeleton className="h-6 w-32" />
-        <Skeleton className="mt-4 h-12 w-3/4 max-w-xl" />
-        <Skeleton className="mt-5 h-4 w-full max-w-2xl" />
-        <Skeleton className="mt-3 h-4 w-2/3 max-w-lg" />
-        <div className="mt-8 flex gap-3">
-          <Skeleton className="h-11 w-36" />
-          <Skeleton className="h-11 w-28" />
-        </div>
-      </div>
-      <div className={`grid gap-6 ${isForm || isDetail ? 'lg:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-3'}`}>
-        {Array.from({ length: isForm || isDetail ? 2 : 3 }, (_, index) => (
-          <div key={index} className="surface-card space-y-6">
-            <Skeleton className={isForm ? 'h-10 w-1/2' : 'h-52 w-full rounded-xl'} />
-            <Skeleton className="h-7 w-2/3" />
-            <Skeleton className={isForm ? 'h-12 w-full' : 'h-4 w-full'} />
-            <Skeleton className={isForm ? 'h-12 w-full' : 'h-4 w-3/4'} />
-            <Skeleton className="h-10 w-32" />
+      <div className="wrap" aria-hidden="true">
+        {section === 'products' && isDetail ? (
+          <div className="pdp">
+            <Bar className="aspect-square w-full" />
+            <div className="grid content-start gap-5"><Bar className="h-16 w-4/5" /><Bar className="h-5 w-full" /><Bar className="h-5 w-11/12" /><Bar className="h-5 w-2/3" /><Bar className="mt-6 h-14 w-56" /></div>
           </div>
-        ))}
+        ) : section === 'contact' ? (
+          <div className="contact-grid page-top">
+            <Heading />
+            <div className="form">{[0, 1, 2, 3].map((item) => <div key={item}><Bar className="h-5 w-24" /><Bar className="mt-2 h-[3.25rem] w-full" /></div>)}<Bar className="span-2 h-36 w-full" /></div>
+          </div>
+        ) : (
+          <div className="page-top">
+            <Heading />
+            {isDetail ? <Bar className="mt-14 aspect-[16/9] w-full" /> : (
+              <div className="catalogue-grid mt-16">{[0, 1, 2, 3, 4].map((item) => <div key={item}><Bar className="aspect-square w-full" /><Bar className="mt-3 h-5 w-2/3" /></div>)}</div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   )

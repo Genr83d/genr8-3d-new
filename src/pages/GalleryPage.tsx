@@ -1,138 +1,65 @@
-import { useMemo, useState, type JSX } from "react";
-import { Link } from "react-router-dom";
-import { PageHero } from "../components/sections/PageHero";
-import { CTASection } from "../components/sections/CTASection";
-import { SectionHeading } from "../components/ui/SectionHeading";
-import { ProductCard } from "../components/ui/ProductCard";
-import { ProductCategoryIcon } from "../components/ui/ProductImage";
-import { ProductModal } from "../components/ui/ProductModal";
-import { productCategories, products } from "../data/products";
-import type { Product, ProductCategoryId } from "../types/content";
+import type { JSX } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { productCategories, products } from '../data/products'
+import { ButtonLink, Go } from '../components/ui/links'
+import { PageHead } from '../components/ui/PageHead'
+import { ProductTile } from '../components/ui/ProductTile'
+import type { ProductCategoryId } from '../types/content'
 
-type GalleryFilter = ProductCategoryId | "all";
+/** The product catalogue. Filters live in the address, so a filtered view can be shared. */
+export default function GalleryPage(): JSX.Element {
+  const [params, setParams] = useSearchParams()
+  const line = params.get('line') as ProductCategoryId | null
+  const active = productCategories.some((category) => category.id === line) ? line : null
+  const shown = active ? productCategories.filter((category) => category.id === active) : productCategories
 
-const filters: { id: GalleryFilter; label: string }[] = [
-  { id: "all", label: "All" },
-  ...productCategories.map((category) => ({
-    id: category.id as GalleryFilter,
-    label: category.label,
-  })),
-];
-
-export function GalleryPage(): JSX.Element {
-  const [activeFilter, setActiveFilter] = useState<GalleryFilter>("all");
-  const [activeProduct, setActiveProduct] = useState<Product | null>(null);
-
-  const visibleCategories = useMemo(() => {
-    if (activeFilter === "all") return productCategories;
-    return productCategories.filter((category) => category.id === activeFilter);
-  }, [activeFilter]);
+  const choose = (id: ProductCategoryId | null) => setParams(id ? { line: id } : {}, { replace: true, preventScrollReset: true })
 
   return (
     <>
-      <PageHero
-        eyebrow="Custom Products"
-        title="Products we make in-house"
-        description="Clocks, plaques, signs, pins, keyrings, 3D prints, and furniture built, engraved, and finished on our own machines. Every piece can be personalised, branded, and produced in batches."
-        actions={
-          <>
-            <Link to="/contact" className="primary-button">
-              Request a Quote
-            </Link>
-          </>
-        }
+      <PageHead
+        tone="t-paper"
+        lines={['Made in-house,', 'made to order']}
+        intro="Clocks, pins, keyrings, signs, plaques, 3D prints, and furniture, built and finished on our own machines. Every piece can carry your name, your crest, or your brand, from a single gift to a whole year group."
+        aside={<ButtonLink to="/contact">Request a Quote</ButtonLink>}
       />
-
-      <section className="section-shell">
-        <SectionHeading
-          eyebrow="Browse"
-          title="Pick a product line"
-          description="Filter products by category, then open any product for the full detail and options."
-        />
-        <div className="mb-10 flex flex-wrap gap-2">
-          {filters.map((filter) => (
-            <button
-              key={filter.id}
-              type="button"
-              onClick={() => setActiveFilter(filter.id)}
-              aria-pressed={filter.id === activeFilter}
-              className={`rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition ${
-                filter.id === activeFilter
-                  ? "border-accentSoft bg-accent/35 text-accentSoft"
-                  : "border-accentSoft/35 bg-black/60 text-slate-300 hover:border-accentSoft/60 hover:text-white"
-              }`}
-            >
-              {filter.label}
-            </button>
-          ))}
-        </div>
-
-        <div className="flex flex-col gap-14">
-          {visibleCategories.map((category) => {
-            const items = products.filter(
-              (product) => product.category === category.id,
-            );
-
-            return (
-              <div key={category.id} id={category.id}>
-                <div className="mb-6 flex flex-col gap-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="inline-flex rounded-xl border border-accentSoft/35 bg-black/60 p-2">
-                      <ProductCategoryIcon
-                        category={category.id}
-                        className="h-6 w-6 text-accentSoft"
-                      />
-                    </span>
-                    <h2 className="text-2xl font-semibold text-white sm:text-3xl">
-                      {category.label}
-                    </h2>
-                    <span className="rounded-full border border-accentSoft/30 px-3 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-400">
-                      {items.length} {items.length === 1 ? "design" : "designs"}
-                    </span>
+      <section className="t-paper catalogue" aria-label="Products">
+        <div className="wrap">
+          <div className="filters-bar">
+            <div className="filters" role="group" aria-label="Filter by product line">
+              <button type="button" aria-pressed={!active} onClick={() => choose(null)}>All<sup>{products.length}</sup></button>
+              {productCategories.map((category) => (
+                <button key={category.id} type="button" aria-pressed={active === category.id} onClick={() => choose(category.id)}>
+                  {category.label}<sup>{products.filter((product) => product.category === category.id).length}</sup>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div key={active ?? 'all'} className="catalogue-body">
+            {shown.map((category) => {
+              const items = products.filter((product) => product.category === category.id)
+              return (
+                <section key={category.id} id={category.id} className="chapter" aria-labelledby={`${category.id}-title`}>
+                  <div className="chapter-head">
+                    <h2 id={`${category.id}-title`} className="d-2">{category.label}</h2>
+                    <p className="mute">{category.description}</p>
+                    <span className="mono num mute">{items.length} {items.length === 1 ? 'design' : 'designs'}</span>
                   </div>
-                  <p className="max-w-2xl text-sm leading-relaxed text-slate-300">
-                    {category.description}
-                  </p>
-                </div>
-
-                {items.length ? (
-                  <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-                    {items.map((product) => (
-                      <ProductCard
-                        key={product.id}
-                        product={product}
-                        onSelect={setActiveProduct}
-                      />
-                    ))}
-                  </div>
-                ) : (
-                  <p className="surface-card text-sm text-slate-300">
-                    Photos for this line are being finalised now.{" "}
-                    <Link to="/contact" className="text-accentSoft underline">
-                      Contact us
-                    </Link>{" "}
-                    for current designs and pricing.
-                  </p>
-                )}
-              </div>
-            );
-          })}
+                  {items.length ? (
+                    <div className="catalogue-grid">
+                      {items.map((product, index) => (
+                        <ProductTile key={product.id} product={product} lead={index === 0 && items.length > 2} sizes={index === 0 ? '(min-width: 900px) 50vw, 100vw' : '(min-width: 900px) 25vw, 50vw'} />
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="empty">Photos for this line are being finalised. <Go to="/contact">Ask about current designs</Go></p>
+                  )}
+                </section>
+              )
+            })}
+          </div>
         </div>
       </section>
-
-      <CTASection
-        title="Want one of these in your own branding?"
-        description="Send us your logo, wording, or artwork and we will quote a single piece or a full production run."
-        primaryLabel="Request a Quote"
-        primaryTo="/contact"
-      />
-
-      {activeProduct ? (
-        <ProductModal
-          product={activeProduct}
-          onClose={() => setActiveProduct(null)}
-        />
-      ) : null}
     </>
-  );
+  )
 }

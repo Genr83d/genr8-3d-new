@@ -10,4 +10,8 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // scripts/prerender.mjs reads this to preload each page's own code.
+    manifest: true,
+  },
 });

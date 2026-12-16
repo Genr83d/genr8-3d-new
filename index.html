@@ -1,57 +1,62 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="description"
-    content="GENR8-3D provides CNC routing, 3D printing, laser engraving, 3D modeling, web development, hosting, and NEXT-GEN Academy training." />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" href="src/assets/icons/favicon/facivon.ico" type="image/x-icon">
-  <meta name="author" content="Khamisi Lawrence" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>GENR8-3D | Fabrication, Design & Digital Solutions</title>
+  <meta name="description" content="GENR8-3D provides CNC routing, 3D printing, laser engraving, 3D modeling, web development, hosting, and NEXT-GEN Academy training." />
+  <meta name="author" content="Khamisi Lawrence" />
+  <link rel="canonical" href="https://www.genr83d.com/" />
+  <meta name="theme-color" content="#101112" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GENR8-3D" />
+  <meta property="og:title" content="GENR8-3D | Fabrication, Design & Digital Solutions" />
+  <meta property="og:description" content="GENR8-3D provides CNC routing, 3D printing, laser engraving, 3D modeling, web development, hosting, and NEXT-GEN Academy training." />
+  <meta property="og:url" content="https://www.genr83d.com/" />
+  <meta property="og:image" content="https://www.genr83d.com/services/laser-engraving/laser-cut-acrylic-sheet.webp" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/src/assets/icons/favicon/facivon.ico" type="image/x-icon">
+  <link rel="preload" href="/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"LocalBusiness","name":"GENR8-3D","url":"https://www.genr83d.com/","telephone":"+1-876-801-8972","image":"https://www.genr83d.com/services/laser-engraving/laser-cut-acrylic-sheet.webp","address":{"@type":"PostalAddress","streetAddress":"Pembrooke Commercial Complex, Lots 19 & 20 Fairfield","addressLocality":"Montego Bay","addressRegion":"St. James","addressCountry":"JM"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"17:00"}],"sameAs":["https://www.instagram.com/genr8_3d/","https://www.facebook.com/Genr8-3d-111518620711772","https://www.linkedin.com/company/genr8-3d/"]}
+  </script>
   <style>
-    /* Available before the app's JavaScript and stylesheet finish downloading. */
-    .boot-shell { min-height: 100vh; background: #080b16; color: #e2e8f0; }
-    body:has(.boot-shell) { margin: 0; }
-    .boot-inner { max-width: 1200px; margin: auto; padding: 24px; }
-    .boot-nav { display: flex; align-items: center; justify-content: space-between; padding-bottom: 36px; }
-    .boot-block { border-radius: 8px; background: #263044; animation: boot-pulse 2s ease-in-out infinite; }
-    .boot-hero { padding: 40px; border: 1px solid #334155; border-radius: 24px; }
-    .boot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 48px; }
-    .boot-card { height: 320px; border-radius: 16px; }
-    .boot-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-    @keyframes boot-pulse { 50% { opacity: .5; } }
-    @media (max-width: 767px) { .boot-grid { grid-template-columns: 1fr; } .boot-hero { padding: 24px; } }
-    @media (prefers-reduced-motion: reduce) { .boot-block { animation: none; } }
+    /* Before the stylesheet arrives: the right ground colour, and the intro if it is due. */
+    html { background: #101112; }
+    body { margin: 0; }
+    #intro { display: none; }
+    .intro #intro { position: fixed; z-index: 90; inset: 0; display: grid; place-items: center; background: #101112; color: #fff; opacity: 0; animation: intro-show 1ms 200ms forwards; }
+    #intro svg { width: min(62vw, 30rem); overflow: visible; }
+    #intro path { fill: #fff; fill-opacity: 0; stroke: #fff; stroke-width: 2.4; stroke-dasharray: 1; stroke-dashoffset: 1; animation: intro-trace 1.1s 240ms cubic-bezier(.76,0,.18,1) forwards, intro-fill .45s 1.15s ease-out forwards; }
+    #intro path:nth-child(n+3) { animation-delay: 480ms, 1.3s; }
+    #intro.is-ready path { animation-duration: .35s, .3s; animation-delay: 0s, .2s; }
+    #intro.is-done { clip-path: inset(0 0 100% 0); transition: clip-path .65s cubic-bezier(.76,0,.18,1); }
+    .intro-reg { position: absolute; width: 1.75rem; height: 1.75rem; border: 1px solid #969ba1; border-radius: 50%; }
+    .intro-reg::before, .intro-reg::after { content: ""; position: absolute; background: #969ba1; }
+    .intro-reg::before { left: 50%; top: -0.5rem; bottom: -0.5rem; width: 1px; }
+    .intro-reg::after { top: 50%; left: -0.5rem; right: -0.5rem; height: 1px; }
+    .intro-reg--a { top: 2rem; left: 2rem; } .intro-reg--b { top: 2rem; right: 2rem; } .intro-reg--c { bottom: 2rem; left: 2rem; } .intro-reg--d { bottom: 2rem; right: 2rem; }
+    .intro-note { position: absolute; left: 4.75rem; bottom: 2.2rem; color: #969ba1; font: 0.8125rem ui-monospace, monospace; }
+    @keyframes intro-show { to { opacity: 1; } }
+    @keyframes intro-trace { to { stroke-dashoffset: 0; } }
+    @keyframes intro-fill { to { fill-opacity: 1; stroke-opacity: 0; } }
   </style>
+  <script>
+    // Runs first: marks scripting as available and decides whether the intro plays.
+    (function () {
+      var root = document.documentElement, forced = /[?&]intro\b/.test(location.search), seen = false
+      root.classList.add('js')
+      try { seen = localStorage.getItem('g3d-intro') === '1' } catch (error) {}
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (location.pathname === '/' && (forced || (!seen && !still))) root.classList.add('intro')
+      // If the app never starts, show everything as plain content rather than leave it hidden.
+      setTimeout(function () { if (!window.__g3dStarted) root.classList.remove('js', 'intro') }, 8000)
+    })()
+  </script>
 </head>
-
 <body>
-  <div id="root">
-    <div class="boot-shell" role="status">
-      <span class="boot-label">Loading GENR8-3D</span>
-      <div class="boot-inner" aria-hidden="true">
-        <div class="boot-nav">
-          <div class="boot-block" style="width:112px;height:40px"></div>
-          <div class="boot-block" style="width:35%;height:32px"></div>
-        </div>
-        <div class="boot-hero">
-          <div class="boot-block" style="width:128px;height:24px"></div>
-          <div class="boot-block" style="width:75%;height:48px;margin-top:20px"></div>
-          <div class="boot-block" style="width:90%;height:16px;margin-top:24px"></div>
-          <div class="boot-block" style="width:65%;height:16px;margin-top:12px"></div>
-          <div class="boot-block" style="width:144px;height:44px;margin-top:32px"></div>
-        </div>
-        <div class="boot-grid">
-          <div class="boot-block boot-card"></div>
-          <div class="boot-block boot-card"></div>
-          <div class="boot-block boot-card"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <noscript><style>.boot-shell { display: none; }</style><p>Please enable JavaScript to view GENR8-3D.</p></noscript>
-  <script type="module" src="/src/main.tsx"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx" onerror="document.documentElement.classList.remove('js','intro')"></script>
 </body>
-
 </html>

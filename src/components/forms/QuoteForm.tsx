@@ -1,328 +1,143 @@
-import { useState, type FormEvent, type JSX } from "react";
-import { services } from "../../data/services";
+import { useRef, useState, type FormEvent, type JSX } from 'react'
+import { useSearchParams } from 'react-router-dom'
+import { business, whatsappAbout } from '../../data/business'
+import { services } from '../../data/services'
+import { Icon } from '../ui/icons'
+import { SiteLink } from '../ui/links'
 
-type QuoteFormValues = {
-  name: string;
-  email: string;
-  phone: string;
-  service: string;
-  details: string;
-  timeline: string;
-  budget: string;
-  fileName: string;
-};
+type Values = { name: string; email: string; phone: string; service: string; details: string; timeline: string; budget: string }
+type Field = keyof Values
 
-const initialValues: QuoteFormValues = {
-  name: "",
-  email: "",
-  phone: "",
-  service: "",
-  details: "",
-  timeline: "",
-  budget: "",
-  fileName: "",
-};
+const FORMSPARK_ACTION_URL = 'https://submit-form.com/RYHyzaTr'
+const serviceOptions = [...services.map((service) => service.name), 'Custom products', 'Digital Solutions', 'Not sure yet']
 
-const FORMSPARK_ACTION_URL = "https://submit-form.com/RYHyzaTr";
+function check(values: Values): Partial<Record<Field, string>> {
+  const errors: Partial<Record<Field, string>> = {}
+  if (!values.name.trim()) errors.name = 'Enter your name.'
+  if (!values.email.trim()) errors.email = 'Enter an email address so we can send the quote.'
+  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) errors.email = 'This email address looks incomplete. Check it has an @ and a domain.'
+  if (!values.phone.trim()) errors.phone = 'Enter a phone number.'
+  if (!values.service) errors.service = 'Choose the closest service, or "Not sure yet".'
+  if (!values.details.trim()) errors.details = 'Tell us a little about the job: what it is, how many, and what size.'
+  if (!values.timeline.trim()) errors.timeline = 'Tell us when you need it, even roughly.'
+  return errors
+}
 
+/** Quote request. Same Formspark endpoint and fields as before. */
 export function QuoteForm(): JSX.Element {
-  const [values, setValues] = useState(initialValues);
-  const [errors, setErrors] = useState<
-    Partial<Record<keyof QuoteFormValues, string>>
-  >({});
-  const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
+  const [params] = useSearchParams()
+  const form = useRef<HTMLFormElement>(null)
+  const asked = params.get('service')
+  const about = params.get('about')
+  const [values, setValues] = useState<Values>({
+    name: '', email: '', phone: '',
+    service: asked && serviceOptions.includes(asked) ? asked : '',
+    details: about ? `I'm asking about: ${about}\n\n` : '',
+    timeline: '', budget: '',
+  })
+  const [fileName, setFileName] = useState('')
+  const [tried, setTried] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle')
+  const errors = tried ? check(values) : {}
 
-  const validate = (): Partial<Record<keyof QuoteFormValues, string>> => {
-    const nextErrors: Partial<Record<keyof QuoteFormValues, string>> = {};
+  const set = (field: Field) => (event: { target: { value: string } }) => setValues((previous) => ({ ...previous, [field]: event.target.value }))
+  const describe = (field: Field, hint?: string) => [errors[field] ? `${field}-error` : '', hint ?? ''].filter(Boolean).join(' ') || undefined
 
-    if (!values.name.trim()) nextErrors.name = "Name is required.";
-    if (!values.email.trim()) {
-      nextErrors.email = "Email is required.";
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) {
-      nextErrors.email = "Enter a valid email address.";
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    setTried(true)
+    const found = check(values)
+    const first = Object.keys(found)[0]
+    if (first) {
+      form.current?.querySelector<HTMLElement>(`#${first}`)?.focus()
+      return
     }
-    if (!values.phone.trim()) nextErrors.phone = "Phone is required.";
-    if (!values.service) nextErrors.service = "Select a service.";
-    if (!values.details.trim())
-      nextErrors.details = "Project details are required.";
-    if (!values.timeline.trim()) nextErrors.timeline = "Timeline is required.";
-
-    return nextErrors;
-  };
-
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const nextErrors = validate();
-
-    setErrors(nextErrors);
-
-    if (Object.keys(nextErrors).length > 0) return;
-
-    setSubmitting(true);
-    setSubmitError("");
-
+    setStatus('sending')
     try {
       const response = await fetch(FORMSPARK_ACTION_URL, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          name: values.name,
-          email: values.email,
-          phone: values.phone,
-          service: values.service,
-          details: values.details,
-          timeline: values.timeline,
-          budget: values.budget || "Not specified",
-        }),
-      });
-
-      if (!response.ok) throw new Error("Submission failed.");
-
-      setSubmitted(true);
-      setValues(initialValues);
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...values, budget: values.budget || 'Not specified' }),
+      })
+      if (!response.ok) throw new Error('Submission failed.')
+      setStatus('sent')
     } catch {
-      setSubmitError("Something went wrong. Please try again.");
-    } finally {
-      setSubmitting(false);
+      setStatus('failed')
     }
-  };
+  }
+
+  if (status === 'sent') {
+    return (
+      <div className="form-done" role="status" tabIndex={-1} ref={(node) => node?.focus()}>
+        <span className="form-done-mark"><Icon name="check" size={28} /></span>
+        <h2 className="d-2">Request received</h2>
+        <p className="lead">Thank you, {values.name.split(' ')[0]}. We'll reply to {values.email} with how we'd make it and what it costs.</p>
+        {fileName ? (
+          <p>
+            One more step: this form doesn't carry files, so please send <strong>{fileName}</strong> to{' '}
+            <a className="text-link" href={`mailto:${business.email}?subject=${encodeURIComponent(`Files for my quote request (${values.name})`)}`}>{business.email}</a> or on{' '}
+            <SiteLink to={whatsappAbout(`my quote request (${values.name})`)} className="text-link">WhatsApp</SiteLink>.
+          </p>
+        ) : null}
+      </div>
+    )
+  }
+
+  const field = (id: Field, label: string, input: JSX.Element, hint?: string, wide = false) => (
+    <div className={`field ${wide ? 'span-2' : ''}`}>
+      <label htmlFor={id}>{label}</label>
+      {hint ? <span id={`${id}-hint`} className="hint block">{hint}</span> : null}
+      {input}
+      {errors[id] ? <p id={`${id}-error`} className="field-error">{errors[id]}</p> : null}
+    </div>
+  )
 
   return (
-    <section className="surface-card" aria-labelledby="quote-form-title">
-      <h2 id="quote-form-title" className="text-2xl font-semibold text-white">
-        Request a Quote
-      </h2>
-      <p className="mt-2 text-sm text-slate-300">
-        Tell us what you are building. We respond with scope, timeline, and
-        production guidance.
-      </p>
-
-      {submitted ? (
-        <p className="mt-4 rounded-lg border border-support/50 bg-support/20 px-4 py-3 text-sm text-white">
-          Your quote request has been submitted successfully. We will get back
-          to you shortly.
-        </p>
-      ) : null}
-
-      {submitError ? (
-        <p className="mt-4 rounded-lg border border-red-500/50 bg-red-500/20 px-4 py-3 text-sm text-red-300">
-          {submitError}
-        </p>
-      ) : null}
-
-      <form
-        className="mt-6 grid gap-5 sm:grid-cols-2"
-        noValidate
-        onSubmit={onSubmit}
-      >
-        <label
-          className="block text-sm font-semibold text-slate-200"
-          htmlFor="name"
-        >
-          Name
-          <input
-            id="name"
-            className="field"
-            value={values.name}
-            onChange={(event) =>
-              setValues((prev) => ({ ...prev, name: event.target.value }))
-            }
-            aria-invalid={Boolean(errors.name)}
-            aria-describedby={errors.name ? "name-error" : undefined}
-          />
-          {errors.name ? (
-            <span id="name-error" className="mt-2 block text-xs text-red-300">
-              {errors.name}
-            </span>
-          ) : null}
-        </label>
-
-        <label
-          className="block text-sm font-semibold text-slate-200"
-          htmlFor="email"
-        >
-          Email
-          <input
-            id="email"
-            type="email"
-            className="field"
-            value={values.email}
-            onChange={(event) =>
-              setValues((prev) => ({ ...prev, email: event.target.value }))
-            }
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "email-error" : undefined}
-          />
-          {errors.email ? (
-            <span id="email-error" className="mt-2 block text-xs text-red-300">
-              {errors.email}
-            </span>
-          ) : null}
-        </label>
-
-        <label
-          className="block text-sm font-semibold text-slate-200"
-          htmlFor="phone"
-        >
-          Phone
-          <input
-            id="phone"
-            className="field"
-            value={values.phone}
-            onChange={(event) =>
-              setValues((prev) => ({ ...prev, phone: event.target.value }))
-            }
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? "phone-error" : undefined}
-          />
-          {errors.phone ? (
-            <span id="phone-error" className="mt-2 block text-xs text-red-300">
-              {errors.phone}
-            </span>
-          ) : null}
-        </label>
-
-        <label
-          className="block text-sm font-semibold text-slate-200"
-          htmlFor="service"
-        >
-          Service Needed
-          <select
-            id="service"
-            className="field"
-            value={values.service}
-            onChange={(event) =>
-              setValues((prev) => ({ ...prev, service: event.target.value }))
-            }
-            aria-invalid={Boolean(errors.service)}
-            aria-describedby={errors.service ? "service-error" : undefined}
-          >
-            <option value="">Select a service</option>
-            {services.map((service) => (
-              <option key={service.id} value={service.name}>
-                {service.name}
-              </option>
-            ))}
-          </select>
-          {errors.service ? (
-            <span
-              id="service-error"
-              className="mt-2 block text-xs text-red-300"
-            >
-              {errors.service}
-            </span>
-          ) : null}
-        </label>
-
-        <label
-          className="block text-sm font-semibold text-slate-200 sm:col-span-2"
-          htmlFor="details"
-        >
-          Project Details
-          <textarea
-            id="details"
-            rows={5}
-            className="field"
-            value={values.details}
-            onChange={(event) =>
-              setValues((prev) => ({ ...prev, details: event.target.value }))
-            }
-            aria-invalid={Boolean(errors.details)}
-            aria-describedby={errors.details ? "details-error" : undefined}
-          />
-          {errors.details ? (
-            <span
-              id="details-error"
-              className="mt-2 block text-xs text-red-300"
-            >
-              {errors.details}
-            </span>
-          ) : null}
-        </label>
-
-        <label
-          className="block text-sm font-semibold text-slate-200"
-          htmlFor="timeline"
-        >
-          Timeline
-          <input
-            id="timeline"
-            className="field"
-            placeholder="e.g., 2 weeks, end of quarter"
-            value={values.timeline}
-            onChange={(event) =>
-              setValues((prev) => ({ ...prev, timeline: event.target.value }))
-            }
-            aria-invalid={Boolean(errors.timeline)}
-            aria-describedby={errors.timeline ? "timeline-error" : undefined}
-          />
-          {errors.timeline ? (
-            <span
-              id="timeline-error"
-              className="mt-2 block text-xs text-red-300"
-            >
-              {errors.timeline}
-            </span>
-          ) : null}
-        </label>
-
-        <label
-          className="block text-sm font-semibold text-slate-200"
-          htmlFor="budget"
-        >
-          Budget Range (optional)
-          <select
-            id="budget"
-            className="field"
-            value={values.budget}
-            onChange={(event) =>
-              setValues((prev) => ({ ...prev, budget: event.target.value }))
-            }
-          >
-            <option value="">Select a range</option>
-            <option value="Under $1,000">Under $1,000</option>
-            <option value="$1,000 - $5,000">$1,000 - $5,000</option>
-            <option value="$5,000 - $15,000">$5,000 - $15,000</option>
-            <option value="$15,000+">$15,000+</option>
-          </select>
-        </label>
-
-        <label
-          className="block text-sm font-semibold text-slate-200 sm:col-span-2"
-          htmlFor="file-upload"
-        >
-          File Upload (optional)
-          <input
-            id="file-upload"
-            type="file"
-            className="field hover:cursor-pointer file:mr-3 file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-2 file:text-xs file:font-semibold file:text-white"
-            onChange={(event) => {
-              const selectedName = event.target.files?.[0]?.name ?? "";
-              setValues((prev) => ({ ...prev, fileName: selectedName }));
-            }}
-          />
-          {values.fileName ? (
-            <span className="mt-2 block text-xs text-slate-400">
-              Attached: {values.fileName}
-            </span>
-          ) : null}
-        </label>
-
-        <div className="sm:col-span-2">
-          <button
-            type="submit"
-            className="primary-button"
-            disabled={submitting}
-          >
-            {submitting ? "Submitting..." : "Submit Quote Request"}
-          </button>
+    <form ref={form} className="form" noValidate onSubmit={submit} aria-labelledby="quote-title">
+      <h2 id="quote-title" className="d-3 span-2">Request a quote</h2>
+      {field('name', 'Name', <input id="name" className="control" autoComplete="name" value={values.name} onChange={set('name')} aria-invalid={Boolean(errors.name)} aria-describedby={describe('name')} />)}
+      {field('email', 'Email', <input id="email" type="email" className="control" autoComplete="email" inputMode="email" autoCapitalize="none" value={values.email} onChange={set('email')} aria-invalid={Boolean(errors.email)} aria-describedby={describe('email')} />)}
+      {field('phone', 'Phone', <input id="phone" type="tel" className="control" autoComplete="tel" value={values.phone} onChange={set('phone')} aria-invalid={Boolean(errors.phone)} aria-describedby={describe('phone')} />)}
+      {field('service', 'Service needed',
+        <select id="service" className="control" value={values.service} onChange={set('service')} aria-invalid={Boolean(errors.service)} aria-describedby={describe('service')}>
+          <option value="">Choose a service</option>
+          {serviceOptions.map((option) => <option key={option} value={option}>{option}</option>)}
+        </select>)}
+      {field('details', 'Project details',
+        <textarea id="details" className="control" rows={6} value={values.details} onChange={set('details')} aria-invalid={Boolean(errors.details)} aria-describedby={describe('details', 'details-hint')} />,
+        'What it is, how many, rough size, material if you know it.', true)}
+      {field('timeline', 'When do you need it?', <input id="timeline" className="control" placeholder="e.g. 2 weeks, before graduation" value={values.timeline} onChange={set('timeline')} aria-invalid={Boolean(errors.timeline)} aria-describedby={describe('timeline')} />)}
+      {field('budget', 'Budget range (optional)',
+        <select id="budget" className="control" value={values.budget} onChange={set('budget')}>
+          <option value="">Prefer not to say</option>
+          <option value="Under $1,000">Under $1,000</option>
+          <option value="$1,000 - $5,000">$1,000 - $5,000</option>
+          <option value="$5,000 - $15,000">$5,000 - $15,000</option>
+          <option value="$15,000+">$15,000+</option>
+        </select>)}
+      <div className="field span-2">
+        <span className="block font-medium" id="file-label">Drawings or photos (optional)</span>
+        <div className="file-drop">
+          <input id="file-upload" type="file" aria-labelledby="file-label" aria-describedby="file-hint" onChange={(event) => setFileName(event.target.files?.[0]?.name ?? '')} />
+          <span>{fileName ? <><strong>{fileName}</strong> selected</> : 'Choose a file'}</span>
+          <span className="mono mute">Choose</span>
         </div>
-      </form>
-    </section>
-  );
+        <p id="file-hint" className="hint mt-2">Files can't be sent through this form yet. Choose one to keep its name, and after you submit we'll show you where to email or WhatsApp it.</p>
+      </div>
+      {status === 'failed' ? (
+        <div className="notice notice--error span-2" role="alert">
+          The request didn't send, and nothing was lost: your details are still here. Try again, or reach us directly on{' '}
+          <SiteLink to={business.whatsapp} className="text-link">WhatsApp</SiteLink> or at <a className="text-link" href={`mailto:${business.email}`}>{business.email}</a>.
+        </div>
+      ) : null}
+      {tried && Object.keys(errors).length ? <p className="field-error span-2" role="alert">Check the {Object.keys(errors).length === 1 ? 'field' : `${Object.keys(errors).length} fields`} marked above.</p> : null}
+      <div className="span-2 form-submit">
+        <button type="submit" className="btn" disabled={status === 'sending'}>
+          <span>{status === 'sending' ? 'Sending' : status === 'failed' ? 'Try again' : 'Send request'}</span>
+          {status === 'sending' ? <span className="spinner" aria-hidden="true" /> : <Icon name="arrow" />}
+        </button>
+        <span className="sr-only" role="status">{status === 'sending' ? 'Sending your request' : ''}</span>
+      </div>
+    </form>
+  )
 }
