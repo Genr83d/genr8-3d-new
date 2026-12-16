@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type JSX } from 'react'
 import { heroSlides } from '../../data/home'
 import { useInView, useMediaQuery } from '../../lib/hooks'
+import { heroSizes } from '../../lib/photo'
 import { Icon } from '../ui/icons'
 import { ButtonLink, Go } from '../ui/links'
 import { Photo } from '../ui/Photo'
@@ -51,7 +52,7 @@ export function Hero(): JSX.Element {
           const state = itemIndex === index ? 'in' : itemIndex === previous ? 'out' : 'idle'
           return (
             <div key={item.src} className="hero-slide" data-state={state} aria-hidden={itemIndex !== index}>
-              <Photo src={item.src} alt={item.alt} focus={item.focus} ratio="fill" priority={itemIndex === 0} sizes="100vw" />
+              <Photo src={item.src} alt={item.alt} focus={item.focus} ratio="fill" priority={itemIndex === 0} sizes={heroSizes(item.src, 100)} />
               {item.video && state === 'in' && !reduced ? (
                 <video className="hero-video" autoPlay muted loop playsInline poster={item.src} aria-hidden="true">
                   {item.video.webm ? <source src={item.video.webm} type="video/webm" /> : null}

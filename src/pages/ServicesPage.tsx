@@ -2,6 +2,7 @@ import type { JSX } from 'react'
 import { quoteLink } from '../data/business'
 import { platforms } from '../data/digitalSolutions'
 import { processSteps, services } from '../data/services'
+import { coverSizes } from '../lib/photo'
 import { Glyph } from '../components/ui/Glyph'
 import { ButtonLink, Go, SiteLink } from '../components/ui/links'
 import { PageHead } from '../components/ui/PageHead'
@@ -20,7 +21,7 @@ export default function ServicesPage(): JSX.Element {
           <article key={service.slug} className={`svc-row wrap ${index % 2 ? 'is-flipped' : ''}`}>
             <SiteLink to={`/services/${service.slug}`} className="svc-photo" data-cursor="Open" aria-label={service.title}>
               <div data-reveal={index % 2 ? 'cut' : 'cut-up'}>
-                <Photo src={service.hero.src} alt={service.hero.alt} focus={service.hero.focus} ratio={4 / 3} sizes="(min-width: 900px) 55vw, 100vw" className="zooms" />
+                <Photo src={service.hero.src} alt={service.hero.alt} focus={service.hero.focus} ratio={4 / 3} sizes={coverSizes(service.hero.src, 4 / 3, 100, 55)} className="zooms" />
               </div>
             </SiteLink>
             <div className="svc-copy">
@@ -37,7 +38,7 @@ export default function ServicesPage(): JSX.Element {
         ))}
         <article className="svc-row wrap is-flipped">
           <SiteLink to="/digital-solutions" className="svc-photo" data-cursor="Open" aria-label="Digital Solutions">
-            <div data-reveal="cut"><Photo src={platforms[0].image.src} alt={platforms[0].image.alt} ratio={4 / 3} focus="0% 0%" sizes="(min-width: 900px) 55vw, 100vw" className="zooms" /></div>
+            <div data-reveal="cut"><Photo src={platforms[0].image.src} alt={platforms[0].image.alt} ratio={4 / 3} focus="0% 0%" sizes={coverSizes(platforms[0].image.src, 4 / 3, 100, 55)} className="zooms" /></div>
           </SiteLink>
           <div className="svc-copy">
             <span className="mono num mute">06</span>

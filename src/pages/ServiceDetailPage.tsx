@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { quoteLink, whatsappAbout } from '../data/business'
 import { projects } from '../data/projects'
 import { getService, services } from '../data/services'
+import { coverSizes, heroSizes } from '../lib/photo'
 import { WorkTile } from '../components/home/FeaturedWork'
 import { Glyph } from '../components/ui/Glyph'
 import { WhatsAppIcon } from '../components/ui/icons'
@@ -28,7 +29,7 @@ function ServiceHero({ service }: { service: Service }): JSX.Element {
   if (style === 'bleed') {
     return (
       <header className="sd-bleed t-dark">
-        <Photo src={service.hero.src} alt={service.hero.alt} focus={service.hero.focus} ratio="fill" priority sizes="100vw" className="enter-cut" />
+        <Photo src={service.hero.src} alt={service.hero.alt} focus={service.hero.focus} ratio="fill" priority sizes={heroSizes(service.hero.src, 92)} className="enter-cut" />
         <div className="sd-bleed-shade" aria-hidden="true" />
         <div className="wrap sd-bleed-body">
           <div className="page-crumb mono">{crumb}</div>
@@ -46,7 +47,7 @@ function ServiceHero({ service }: { service: Service }): JSX.Element {
           <Lines as="h1" enter lines={service.lines} className="d-1 sd-title" />
           <p className="lead mt-8">{service.shortDescription}</p>
         </div>
-        <Photo src={service.hero.src} alt={service.hero.alt} focus={service.hero.focus} ratio={4 / 5} priority sizes="(min-width: 900px) 42vw, 100vw" className="enter-cut" />
+        <Photo src={service.hero.src} alt={service.hero.alt} focus={service.hero.focus} ratio={4 / 5} priority sizes={coverSizes(service.hero.src, 4 / 5, 100, 42)} className="enter-cut" />
       </div>
     </header>
   )
@@ -106,12 +107,16 @@ export default function ServiceDetailPage(): JSX.Element {
         <div className="wrap">
           <h2 id="gallery-title" className="d-3 mb-10">{service.title} in the workshop</h2>
           <div className="sd-gallery">
-            {[service.hero, ...service.gallery].slice(1).map((picture, pictureIndex) => (
-              <button key={picture.src} type="button" className={`sd-shot sd-shot--${pictureIndex}`} onClick={() => setViewing(pictureIndex + 1)} data-cursor="Enlarge" aria-label={`Enlarge: ${picture.alt}`}>
-                <div data-reveal="cut"><Photo src={picture.src} alt={picture.alt} focus={picture.focus} ratio={pictureIndex === 0 ? 3 / 2 : 4 / 5} sizes="(min-width: 900px) 40vw, 100vw" className="zooms" /></div>
-                <span className="mono mute">{picture.alt}</span>
-              </button>
-            ))}
+            {[service.hero, ...service.gallery].slice(1).map((picture, pictureIndex) => {
+              const ratio = pictureIndex === 0 ? 3 / 2 : 4 / 5
+              const sizes = coverSizes(picture.src, ratio, 100, pictureIndex === 0 ? 55 : 33)
+              return (
+                <button key={picture.src} type="button" className={`sd-shot sd-shot--${pictureIndex}`} onClick={() => setViewing(pictureIndex + 1)} data-cursor="Enlarge" aria-label={`Enlarge: ${picture.alt}`}>
+                  <div data-reveal="cut"><Photo src={picture.src} alt={picture.alt} focus={picture.focus} ratio={ratio} sizes={sizes} className="zooms" /></div>
+                  <span className="mono mute">{picture.alt}</span>
+                </button>
+              )
+            })}
           </div>
           {related.length ? (
             <div className="sd-related">

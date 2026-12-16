@@ -1,5 +1,6 @@
 import { useState, type JSX } from 'react'
 import { capabilityIndex } from '../../data/services'
+import { coverSizes } from '../../lib/photo'
 import { Icon } from '../ui/icons'
 import { Go, SiteLink } from '../ui/links'
 import { Photo } from '../ui/Photo'
@@ -31,7 +32,7 @@ export function Capabilities(): JSX.Element {
                   <Icon name={open === index ? 'minus' : 'plus'} size={24} />
                 </button>
                 <div id={`cap-${index}`} className="caps-panel" hidden={open !== index}>
-                  <Photo src={item.image.src} alt={item.image.alt} focus={item.image.focus} ratio={4 / 3} sizes="92vw" />
+                  <Photo src={item.image.src} alt={item.image.alt} focus={item.image.focus} ratio={4 / 3} sizes={coverSizes(item.image.src, 4 / 3, 92)} />
                   <p>{item.text}</p>
                   <Go to={item.to}>{item.title}</Go>
                 </div>
@@ -41,7 +42,7 @@ export function Capabilities(): JSX.Element {
           <div className="caps-view" aria-hidden="true">
             {capabilityIndex.map((item, index) => (
               <div key={item.to} className={`caps-shot ${active === index ? 'is-shown' : ''}`}>
-                <Photo src={item.image.src} alt="" focus={item.image.focus} ratio="fill" sizes="40vw" />
+                <Photo src={item.image.src} alt="" focus={item.image.focus} ratio="fill" sizes={coverSizes(item.image.src, 4 / 5, 40)} />
               </div>
             ))}
             <span className="mono caps-caption">{capabilityIndex[active].title}</span>
