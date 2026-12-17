@@ -27,6 +27,17 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }): JS
   )
 }
 
+/** Instagram's camera glyph, drawn in the same stroke as the other icons. */
+export function InstagramIcon({ size = 20 }: { size?: number }): JSX.Element {
+  return (
+    <svg width={size} height={size} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" style={{ flex: 'none' }}>
+      <rect x="2.75" y="2.75" width="14.5" height="14.5" rx="4.25" />
+      <circle cx="10" cy="10" r="3.4" />
+      <circle cx="14.3" cy="5.7" r="0.4" fill="currentColor" />
+    </svg>
+  )
+}
+
 /** The supplied WhatsApp glyph, coloured by its surroundings. */
 export function WhatsAppIcon({ size = 20 }: { size?: number }): JSX.Element {
   return (

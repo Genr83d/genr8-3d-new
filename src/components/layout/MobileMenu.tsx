@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type JSX } from 'react'
 import { useLocation } from 'react-router-dom'
-import { business, links } from '../../data/business'
+import { business, instagram, links } from '../../data/business'
 import { capabilityIndex } from '../../data/services'
 import { Icon, WhatsAppIcon } from '../ui/icons'
 import { ButtonLink, SiteLink } from '../ui/links'
@@ -20,6 +20,7 @@ const more = [
   { to: '/search', label: 'Search' },
   { to: links.academy, label: 'GENR8-3D Academy' },
   { to: links.showcase, label: 'Showcase' },
+  { to: instagram.href, label: 'Instagram' },
 ]
 
 /** Full-screen menu. A native dialog gives it focus trapping, Escape, and an inert page behind. */

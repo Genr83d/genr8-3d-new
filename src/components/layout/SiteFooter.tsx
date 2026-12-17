@@ -1,9 +1,9 @@
 import type { JSX } from 'react'
 import { useLocation } from 'react-router-dom'
-import { business, emailHref, links, socials } from '../../data/business'
+import { business, emailHref, instagram, links, socials } from '../../data/business'
 import { capabilityIndex } from '../../data/services'
 import { CopyEmail } from '../ui/CopyEmail'
-import { WhatsAppIcon } from '../ui/icons'
+import { InstagramIcon, WhatsAppIcon } from '../ui/icons'
 import { ButtonLink, SiteLink } from '../ui/links'
 import { Lines } from '../ui/Lines'
 import { Logo } from '../ui/Logo'
@@ -42,6 +42,10 @@ export function SiteFooter(): JSX.Element {
         <div className="footer-brand">
           <Logo className="logo--large" />
           <p className="mute">Engineering, fabrication, and software. Montego Bay, Jamaica.</p>
+          <SiteLink to={instagram.href} className="footer-ig">
+            <InstagramIcon size={28} />
+            <span><strong>{instagram.handle}</strong><span className="mute">Follow the workshop on Instagram</span></span>
+          </SiteLink>
         </div>
         <nav aria-label="Services" className="footer-col">
           <h2>Services</h2>
