@@ -85,6 +85,10 @@
 .site-footer .footer-grid::before { content: ''; grid-column: 1 / -1; height: 1px; background: var(--line); }
 .site-footer:has(.footer-grid:first-child) .footer-grid::before { display: none; }
 .footer-brand { grid-column: 1 / -1; display: grid; gap: 1.25rem; align-content: start; }
+.footer-ig { display: inline-flex; align-items: center; gap: 0.875rem; width: fit-content; min-height: 2.75rem; }
+.footer-ig strong { display: block; font-weight: 500; }
+.footer-ig .mute { display: block; font-size: var(--t-small); }
+@media (hover: hover) and (pointer: fine) { .footer-ig:hover strong { text-decoration: underline; text-underline-offset: 0.25em; } }
 .footer-col h2 { margin-bottom: 0.75rem; font: 500 1.0625rem / 1.4 var(--sans); }
 .footer-col, .footer-col address { color: var(--mute); }
 .footer-col h2, .footer-col a:hover { color: var(--fg); }

@@ -1,5 +1,6 @@
 import type { JSX } from 'react'
 import { getProject } from '../../data/projects'
+import { instagram } from '../../data/business'
 import type { Project } from '../../types/content'
 import { Go, SiteLink } from '../ui/links'
 import { Photo } from '../ui/Photo'
@@ -38,7 +39,7 @@ export function FeaturedWork(): JSX.Element {
           <WorkTile project={items[4]} className="w-e" ratio={4 / 3} sizes="(min-width: 900px) 36vw, 80vw" />
           <WorkTile project={items[5]} className="w-f" ratio={3 / 2} sizes="(min-width: 900px) 44vw, 100vw" />
         </div>
-        <div className="work-foot"><Go to="/our-work">See all our work</Go></div>
+        <div className="work-foot"><Go to={instagram.href}>{`More on Instagram ${instagram.handle}`}</Go><Go to="/our-work">See all our work</Go></div>
       </div>
     </section>
   )

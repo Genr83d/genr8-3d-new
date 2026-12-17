@@ -110,7 +110,7 @@
   .w-e { grid-column: 1 / 6; margin-top: clamp(-6rem, -6vw, -3rem) !important; }
   .w-f { grid-column: 7 / 12; }
 }
-.work-foot { margin-top: clamp(3rem, 6vw, 5rem); display: flex; justify-content: flex-end; }
+.work-foot { margin-top: clamp(3rem, 6vw, 5rem); display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 1rem 2.5rem; }
 
 /* E. Process */
 .proc { --p: 1; height: 300svh; }

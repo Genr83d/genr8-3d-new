@@ -1,8 +1,8 @@
 import type { JSX } from 'react'
-import { business } from '../data/business'
+import { business, instagram } from '../data/business'
 import { QuoteForm } from '../components/forms/QuoteForm'
 import { CopyEmail } from '../components/ui/CopyEmail'
-import { Icon, WhatsAppIcon } from '../components/ui/icons'
+import { Icon, InstagramIcon, WhatsAppIcon } from '../components/ui/icons'
 import { Lines } from '../components/ui/Lines'
 import { SiteLink } from '../components/ui/links'
 
@@ -16,6 +16,7 @@ export default function ContactPage(): JSX.Element {
           <ul className="contact-ways">
             <li><SiteLink to={business.whatsapp} className="contact-way"><WhatsAppIcon size={24} /><span><strong>WhatsApp</strong><span className="mute">Fastest for photos and quick questions</span></span><Icon name="out" /></SiteLink></li>
             <li><a href={business.phoneHref} className="contact-way"><Icon name="arrow" size={24} /><span><strong>{business.phone}</strong><span className="mute">{business.hours}</span></span></a></li>
+            <li><SiteLink to={instagram.href} className="contact-way"><InstagramIcon size={24} /><span><strong>{instagram.handle}</strong><span className="mute">See the workshop and recent pieces on Instagram</span></span><Icon name="out" /></SiteLink></li>
           </ul>
           <dl className="facts contact-facts">
             <div><dt>Email</dt><dd><CopyEmail /></dd></div>

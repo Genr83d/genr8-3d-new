@@ -16,9 +16,12 @@ export const links = {
   solutions: 'https://solutions.genr83d.com/',
 } as const
 
+/** The workshop's Instagram account. */
+export const instagram = { handle: '@genr8_3d', href: 'https://www.instagram.com/genr8_3d/' } as const
+
 export const socials = [
   { label: 'WhatsApp', href: business.whatsapp },
-  { label: 'Instagram', href: 'https://www.instagram.com/genr8_3d/' },
+  { label: 'Instagram', href: instagram.href },
   { label: 'Facebook', href: 'https://www.facebook.com/Genr8-3d-111518620711772' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/company/genr8-3d/' },
 ] as const
