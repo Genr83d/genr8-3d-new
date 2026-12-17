@@ -1,6 +1,6 @@
 import type { JSX } from 'react'
 import { useLocation } from 'react-router-dom'
-import { business, links, socials } from '../../data/business'
+import { business, emailHref, links, socials } from '../../data/business'
 import { capabilityIndex } from '../../data/services'
 import { CopyEmail } from '../ui/CopyEmail'
 import { WhatsAppIcon } from '../ui/icons'
@@ -28,11 +28,11 @@ export function SiteFooter(): JSX.Element {
         <section className="closing wrap" aria-labelledby="closing-title">
           <Lines id="closing-title" lines={['What are', 'we making?']} className="closing-title" />
           <div className="closing-side">
-            <p className="lead">Send a sketch, a photo, or a finished file. We'll tell you how we'd make it and what it would cost.</p>
+            <p className="lead">Send a sketch, a photo, or a finished file. We'll tell you how we'd make it, what it costs, and when it will be in your hands.</p>
             <div className="closing-actions">
               <ButtonLink to="/contact">Request a Quote</ButtonLink>
               <SiteLink to={business.whatsapp} className="btn btn--line"><span>WhatsApp us</span><WhatsAppIcon /></SiteLink>
-              <ButtonLink to={`mailto:${business.email}`} variant="line">Email us</ButtonLink>
+              <ButtonLink to={emailHref} variant="line">Email us</ButtonLink>
               <ButtonLink to="/contact?about=A%20visit%20to%20the%20workshop" variant="line">Arrange a Visit</ButtonLink>
             </div>
           </div>
@@ -52,7 +52,7 @@ export function SiteFooter(): JSX.Element {
           <ul>{explore.map((item) => <li key={item.to}><SiteLink to={item.to}>{item.label}</SiteLink></li>)}</ul>
         </nav>
         <div className="footer-col">
-          <h2>Workshop</h2>
+          <h2>Address</h2>
           <address>{business.address.map((line) => <span key={line}>{line}</span>)}</address>
           <p>{business.hours}<br />{business.closed}</p>
           <p><a href={business.phoneHref}>{business.phone}</a><br /><CopyEmail /></p>

@@ -13,7 +13,7 @@ export default function ServicesPage(): JSX.Element {
     <>
       <PageHead
         lines={['Cut, print,', 'engrave, build']}
-        intro="Five fabrication services and a software team, all in one building. Choose the one your job needs, or let us combine them into a single quote."
+        intro="Five fabrication services and a software team, all in one building. Choose the one your job needs, or let us combine them: one conversation, one quote, one team from first drawing to finished piece."
         aside={<ButtonLink to="/contact">Request a Quote</ButtonLink>}
       />
       <section className="t-dark svc-list" aria-label="Services">

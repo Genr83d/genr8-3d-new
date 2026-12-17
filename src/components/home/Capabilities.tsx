@@ -14,7 +14,7 @@ export function Capabilities(): JSX.Element {
       <div className="wrap">
         <div className="caps-head">
           <h2 id="caps-title" className="d-2" data-reveal="lines"><span className="ln"><span>What the</span></span> <span className="ln"><span style={{ '--i': 1 } as React.CSSProperties}>workshop does</span></span></h2>
-          <p className="mute caps-intro">Six disciplines under one roof. Most jobs use two or three of them.</p>
+          <p className="mute caps-intro">Six disciplines under one roof, so your job never has to be handed to another company. Most jobs use two or three of them.</p>
         </div>
         <div className="caps-body">
           <ol className="caps-list">

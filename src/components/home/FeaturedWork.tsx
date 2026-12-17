@@ -27,8 +27,8 @@ export function FeaturedWork(): JSX.Element {
     <section className="work sec t-white" aria-labelledby="work-title">
       <div className="wrap">
         <div className="work-head">
-          <h2 id="work-title" className="d-1" data-reveal="lines"><span className="ln"><span>Made</span></span> <span className="ln"><span style={{ '--i': 1 } as React.CSSProperties}>here</span></span></h2>
-          <p className="lead mute">Beds, badges, signs, and printed machines. Every photograph on this page is of a piece that left our workshop.</p>
+          <h2 id="work-title" className="d-1" data-reveal="lines"><span className="ln"><span>Made in</span></span> <span className="ln"><span style={{ '--i': 1 } as React.CSSProperties}>Montego Bay</span></span></h2>
+          <p className="lead mute">Beds, badges, signs, and printed machines, each one made for someone who cared how it turned out. Every photograph here is a real piece that left our workshop.</p>
         </div>
         <div className="work-grid">
           <WorkTile project={items[0]} className="w-a" ratio={1} sizes="(min-width: 900px) 50vw, 100vw" />

@@ -36,7 +36,7 @@ export default function WorkPage(): JSX.Element {
     <>
       <PageHead
         lines={['Our work']}
-        intro="Furniture, signs, badges, printed machines, and software. Every photograph here is of a finished piece that left our workshop."
+        intro="Furniture, signs, badges, printed machines, and software. Every photograph here is a finished piece that left our workshop. Picture yours among them."
       />
       <section className="t-dark work-page" aria-label="Projects">
         <div className="wrap">

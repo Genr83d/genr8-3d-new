@@ -72,7 +72,7 @@ export function Hero(): JSX.Element {
           <span className="ln"><span style={{ '--i': 2 } as CSSProperties}>Made in <br className="hero-br" />Jamaica.</span></span>
         </h1>
         <div className="hero-side">
-          <p className="hero-copy">CNC routing, laser cutting, 3D printing and custom software development from our workshop in Montego Bay.</p>
+          <p className="hero-copy">Bring us a sketch, a photo, or just an idea, and hold the finished piece in your hands. CNC routing, laser cutting, 3D printing, and custom software, all from our workshop in Montego Bay.</p>
           <div className="hero-actions">
             <ButtonLink to="/contact">Request a Quote</ButtonLink>
             <Go to="/our-work">Explore Our Work</Go>
