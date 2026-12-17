@@ -10,6 +10,8 @@ type Field = keyof Values
 
 const FORMSPARK_ACTION_URL = 'https://submit-form.com/RYHyzaTr'
 const serviceOptions = [...services.map((service) => service.name), 'Custom products', 'Digital Solutions', 'Not sure yet']
+/** In Jamaican dollars. The submitted value says so, for whoever reads the request. */
+const budgets = ['Under $10,000', '$10,000 - $100,000', '$100,000 - $500,000', '$500,000 - $1,000,000', '$1,000,000+']
 
 function check(values: Values): Partial<Record<Field, string>> {
   const errors: Partial<Record<Field, string>> = {}
@@ -107,13 +109,10 @@ export function QuoteForm(): JSX.Element {
         <textarea id="details" className="control" rows={6} value={values.details} onChange={set('details')} aria-invalid={Boolean(errors.details)} aria-describedby={describe('details', 'details-hint')} />,
         'What it is, how many, rough size, material if you know it.', true)}
       {field('timeline', 'When do you need it?', <input id="timeline" className="control" placeholder="e.g. 2 weeks, before graduation" value={values.timeline} onChange={set('timeline')} aria-invalid={Boolean(errors.timeline)} aria-describedby={describe('timeline')} />)}
-      {field('budget', 'Budget range (optional)',
+      {field('budget', 'Budget range in JMD (optional)',
         <select id="budget" className="control" value={values.budget} onChange={set('budget')}>
           <option value="">Prefer not to say</option>
-          <option value="Under $1,000">Under $1,000</option>
-          <option value="$1,000 - $5,000">$1,000 - $5,000</option>
-          <option value="$5,000 - $15,000">$5,000 - $15,000</option>
-          <option value="$15,000+">$15,000+</option>
+          {budgets.map((budget) => <option key={budget} value={`${budget} JMD`}>{budget}</option>)}
         </select>)}
       <div className="field span-2">
         <span className="block font-medium" id="file-label">Drawings or photos (optional)</span>

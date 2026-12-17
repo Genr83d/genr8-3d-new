@@ -25,7 +25,7 @@ export default function AboutPage(): JSX.Element {
       <PageHead
         tone="t-paper"
         lines={['A workshop', 'in Montego Bay']}
-        intro="GENR8-3D started as a local fabrication lab and grew into a production partner that combines manufacturing with software and training."
+        intro="GENR8-3D started as a local fabrication lab and grew into a production partner for schools and businesses, bringing manufacturing, software, and training together under one roof."
       />
       <section className="t-paper sec ab-story" aria-label="Our story">
         <div className="wrap grid-12">

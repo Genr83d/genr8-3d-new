@@ -11,9 +11,9 @@ export function Digital(): JSX.Element {
         <div className="dig-head">
           <p className="mono">GENR8-3D Digital Solutions</p>
           <h2 id="dig-title" className="d-1" data-reveal="lines">
-            <span className="ln"><span>We write</span></span> <span className="ln"><span style={{ '--i': 1 } as React.CSSProperties}>the software</span></span> <span className="ln"><span style={{ '--i': 2 } as React.CSSProperties}>too.</span></span>
+            <span className="ln"><span>We develop</span></span> <span className="ln"><span style={{ '--i': 1 } as React.CSSProperties}>the software</span></span> <span className="ln"><span style={{ '--i': 2 } as React.CSSProperties}>too.</span></span>
           </h2>
-          <p className="lead">The same company that cuts your signs builds the systems behind schools and workshops. Both platforms below are ours, and both have live demos.</p>
+          <p className="lead">The same team that cuts your signs builds the systems schools and workshops run on every day. Both platforms below are ours, and you can try either one right now.</p>
           <div className="btn-row">
             <ButtonLink to="/digital-solutions">Digital Solutions</ButtonLink>
             <ButtonLink to={DIGITAL_SOLUTIONS_URL} variant="line">solutions.genr83d.com</ButtonLink>

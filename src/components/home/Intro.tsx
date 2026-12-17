@@ -21,9 +21,10 @@ export function Intro(): JSX.Element {
         </figure>
         <div className="intro-text">
           <p className="lead">
-            GENR8-3D is an engineering, fabrication, and software company. Schools come to us for prefect badges and classroom
-            furniture. Businesses come for signs, prototypes, and the software that runs their day. Most jobs pass through more
-            than one machine before they leave the building.
+            GENR8-3D is an engineering, fabrication, and software company. Schools come to us for the prefect badges students
+            wear with pride and the furniture their classrooms are built around. Businesses come for the sign above the door, the
+            prototype that proves the idea, and the software that runs their day. Most jobs pass through more than one machine
+            before they leave the building.
           </p>
           <dl className="figures">
             {figures.map((figure) => (

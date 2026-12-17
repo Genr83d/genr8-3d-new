@@ -7,7 +7,8 @@ export function startReveals(): void {
   const observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
-        if (!entry.isIntersecting) continue
+        // Anything already scrolled past (a quick flick before the script started) is shown at once.
+        if (!entry.isIntersecting && entry.boundingClientRect.bottom > 0) continue
         entry.target.setAttribute('data-in', '')
         observer.unobserve(entry.target)
       }
